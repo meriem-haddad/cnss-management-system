@@ -1,0 +1,101 @@
+<h2>Liste des Employeurs</h2>
+
+<table class="app-table">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Raison Sociale</th>
+      <th>Matricule Fiscale</th>
+      <th>Adresse</th>
+      <th>Téléphone</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let e of employeurs">
+      <td>{{ e.id }}</td>
+      <td>{{ e.raisonSociale }}</td>
+      <td>{{ e.matriculeFiscale }}</td>
+      <td>{{ e.adresse }}</td>
+      <td>{{ e.telephone }}</td>
+      <td>
+        <button class="btn-edit" (click)="editEmployeur(e)">Modifier</button>
+        <button class="btn-delete" (click)="deleteEmployeur(e.id)">Supprimer</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>{{ editing ? 'Modifier Employeur' : 'Ajouter Employeur' }}</h3>
+
+<form #f="ngForm">
+
+  <input
+    placeholder="Raison Sociale"
+    name="raisonSociale"
+    [(ngModel)]="newEmp.raisonSociale"
+    required
+    #rs="ngModel">
+
+  <div *ngIf="rs.invalid && rs.touched" style="color:red">
+    Raison sociale obligatoire
+  </div>
+
+  <input
+    placeholder="Matricule Fiscale"
+    name="matriculeFiscale"
+    [(ngModel)]="newEmp.matriculeFiscale"
+    required
+    #mf="ngModel">
+
+  <div *ngIf="mf.invalid && mf.touched" style="color:red">
+    Matricule fiscale obligatoire
+  </div>
+
+  <input
+    placeholder="Adresse"
+    name="adresse"
+    [(ngModel)]="newEmp.adresse"
+    required
+    #ad="ngModel">
+
+  <div *ngIf="ad.invalid && ad.touched" style="color:red">
+    Adresse obligatoire
+  </div>
+
+  <input
+    placeholder="Téléphone"
+    name="telephone"
+    [(ngModel)]="newEmp.telephone"
+    required
+    pattern="[0-9]+"
+    #tel="ngModel">
+
+  <div *ngIf="tel.invalid && tel.touched" style="color:red">
+    Téléphone numérique obligatoire
+  </div>
+
+  <br><br>
+
+  <button *ngIf="!editing"
+          class="btn-add"
+          (click)="addEmployeur()"
+          [disabled]="f.invalid">
+    Ajouter
+  </button>
+
+  <button *ngIf="editing"
+          class="btn-edit"
+          (click)="updateEmployeur()"
+            [disabled]="f.invalid">
+    Modifier
+  </button>
+
+  <button *ngIf="editing"
+          class="btn-view"
+          (click)="resetForm()">
+    Annuler
+  </button>
+
+</form>

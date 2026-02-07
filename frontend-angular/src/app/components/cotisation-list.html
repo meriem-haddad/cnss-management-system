@@ -1,0 +1,94 @@
+<h2>Cotisations</h2>
+
+<table class="app-table">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Montant</th>
+      <th>Date Paiement</th>
+      <th>Déclaration</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let c of cotisations">
+      <td>{{ c.id }}</td>
+      <td>{{ c.montant }}</td>
+      <td>{{ c.datePaiement }}</td>
+      <td>{{ c.declaration.id }}</td>
+      <td>
+        <button class="btn-edit" (click)="edit(c)">Modifier</button>
+        <button class="btn-delete" (click)="delete(c.id)">Supprimer</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>{{ editing ? 'Modifier Cotisation' : 'Ajouter Cotisation' }}</h3>
+
+<form #f="ngForm" (ngSubmit)="$event.preventDefault()">
+
+  <!-- ===== Montant ===== -->
+  <input type="number"
+         placeholder="Montant"
+         name="montant"
+         [(ngModel)]="newCot.montant"
+         required
+         min="1"
+         #m="ngModel">
+
+  <div *ngIf="m.invalid && m.touched" style="color:red">
+    Montant obligatoire (doit être supérieur à 0)
+  </div>
+
+  <!-- ===== Date Paiement ===== -->
+  <input type="date"
+         name="datePaiement"
+         [(ngModel)]="newCot.datePaiement"
+         required
+         #d="ngModel">
+
+  <div *ngIf="d.invalid && d.touched" style="color:red">
+    Date de paiement obligatoire
+  </div>
+
+  <!-- ===== Declaration ID ===== -->
+  <input type="number"
+         placeholder="Declaration ID"
+         name="declarationId"
+         [(ngModel)]="newCot.declarationId"
+         required
+         #dec="ngModel">
+
+  <div *ngIf="dec.invalid && dec.touched" style="color:red">
+    Déclaration obligatoire
+  </div>
+
+  <br><br>
+
+  <!-- ===== Buttons ===== -->
+  <button *ngIf="!editing"
+          type="button"
+          class="btn-add"
+          (click)="add()"
+          [disabled]="f.invalid">
+    Ajouter
+  </button>
+
+  <button *ngIf="editing"
+          type="button"
+          class="btn-edit"
+          (click)="update()"
+          [disabled]="f.invalid">
+    Modifier
+  </button>
+
+  <button *ngIf="editing"
+          type="button"
+          class="btn-view"
+          (click)="resetForm()">
+    Annuler
+  </button>
+
+</form>

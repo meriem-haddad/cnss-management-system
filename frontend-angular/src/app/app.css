@@ -1,0 +1,199 @@
+
+body {
+  margin: 0;
+  background: #f4f6f9;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  color: #2c3e50;
+}
+
+h2 {
+  margin-bottom: 15px;
+  color: #1f2d3d;
+}
+
+.app-header {
+  height: 70px;
+  background: linear-gradient(135deg, #1b334d, #2f5d8a);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 30px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.3);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.app-header .left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.app-header .logo {
+  height: 45px;
+  border-radius: 6px;
+}
+
+.app-header .title {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.app-header .right {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.main-content {
+  padding: 20px;
+}
+
+.main-content button {
+  margin-right: 10px;
+}
+
+.app-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: #ffffff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  margin-bottom: 25px;
+}
+
+.app-table th {
+  background: linear-gradient(135deg, #223e5b, #2f5d8a);
+  color: #fff;
+  padding: 14px;
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+.app-table td {
+  padding: 14px;
+  border-bottom: 1px solid #edf0f4;
+  font-size: 14px;
+}
+
+.app-table tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+
+input {
+  padding: 10px 12px;
+  margin: 6px;
+  border-radius: 8px;
+  border: 1px solid #d0d4da;
+  font-size: 14px;
+}
+
+input:focus {
+  outline: none;
+  border-color: #4a90e2;
+}
+
+
+button {
+  padding: 7px 16px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  color: white;
+  transition: all 0.25s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+}
+
+.btn-add {
+  background: linear-gradient(135deg, #2ecc71, #27ae60);
+}
+
+.btn-edit {
+  background: linear-gradient(135deg, #f1c40f, #f39c12);
+  color: #2c3e50;
+}
+
+.btn-delete {
+  background: linear-gradient(135deg, #e74c3c, #c0392b);
+}
+
+.btn-print {
+  background: linear-gradient(135deg, #223e5b, #2f5d8a);
+}
+
+
+.print-container {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+@media print {
+  /* Tout cacher par défaut */
+  body * {
+    visibility: hidden;
+  }
+
+  /* Afficher le header et la zone à imprimer */
+  .app-header,
+  .app-header *,
+  .print-box,
+  .print-box * {
+    visibility: visible;
+  }
+
+  /* Header fixe en haut */
+  .app-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px; /* hauteur du header */
+    background: white !important;
+    color: black !important;
+    box-shadow: none !important;
+    border-bottom: 1px solid #ccc;
+    z-index: 9999;
+    display: flex;
+    align-items: center; /* aligne verticalement le contenu */
+    padding: 0 20px; /* espace à gauche/droite */
+    box-sizing: border-box;
+  }
+
+  /* Logo et titre */
+  .app-header .logo {
+    height: 50px;
+    margin-right: 15px;
+  }
+
+  .app-header .title {
+    color: black !important;
+    font-size: 18px; /* ajuste selon la taille désirée */
+    font-weight: bold;
+  }
+
+  /* Position de la zone à imprimer */
+  .print-box {
+    position: relative;
+    margin-top: 100px; /* espace sous le header */
+    padding: 20px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* Cacher tous les boutons */
+  button {
+    display: none !important;
+  }
+}

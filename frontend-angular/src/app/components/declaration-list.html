@@ -1,0 +1,136 @@
+<h2>Déclarations</h2>
+
+<table class="app-table">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Date</th>
+      <th>Salaire Brut</th>
+      <th>Assuré</th>
+      <th>Employeur</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let d of declarations">
+      <td>{{ d.id }}</td>
+      <td>{{ d.dateDeclaration }}</td>
+      <td>{{ d.salaire }}</td>
+      <td>{{ d.assure.id }}</td>
+      <td>{{ d.employeur.id }}</td>
+      <td>
+        <button class="btn-edit" (click)="edit(d)">Modifier</button>
+
+        <button class="btn-print" (click)="calculerSalaireNet(d)">
+          Calculer Salaire Net
+        </button>
+
+        <button class="btn-delete" (click)="delete(d.id)">
+          Supprimer
+        </button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ====== DETAILS SALAIRE NET (SAME DESIGN) ====== -->
+<div *ngIf="selectedDeclaration" class="app-table" style="margin-top:20px">
+
+  <table style="width:100%">
+    <tr>
+      <th colspan="2">Détails Salaire</th>
+    </tr>
+
+    <tr>
+      <td><strong>Déclaration ID</strong></td>
+      <td>{{ selectedDeclaration.id }}</td>
+    </tr>
+
+    <tr>
+      <td><strong>Salaire Brut</strong></td>
+      <td>{{ selectedDeclaration.salaire }}</td>
+    </tr>
+
+    <tr>
+      <td><strong>Total Cotisations</strong></td>
+      <td>{{ totalCotisations }}</td>
+    </tr>
+
+    <tr>
+      <td><strong>Salaire Net</strong></td>
+      <td style="color:green; font-weight:bold">
+        {{ salaireNet }}
+      </td>
+    </tr>
+  </table>
+
+  <div style="padding:15px; text-align:right">
+    <button class="btn-print" (click)="print()">Imprimer</button>
+  </div>
+
+</div>
+
+<!-- ====== FORMULAIRE ====== -->
+<h3>{{ editing ? 'Modifier Déclaration' : 'Ajouter Déclaration' }}</h3>
+
+<form #f="ngForm" (ngSubmit)="$event.preventDefault()">
+
+  <input type="date"
+         name="dateDeclaration"
+         [(ngModel)]="newDec.dateDeclaration"
+         required>
+
+  <input type="number"
+         placeholder="Salaire"
+         name="salaire"
+         [(ngModel)]="newDec.salaire"
+         required
+         min="1" 
+         #sal="ngModel">
+  <div *ngIf="sal.invalid && sal.touched" style="color: red;">
+    salaire invalide (doit etre > 0)
+  </div>
+
+  <input type="number"
+         placeholder="Assuré ID"
+         name="assureId"
+         [(ngModel)]="newDec.assureId"
+         required
+         #aid="ngModel">
+  <div *ngIf="aid.invalid && aid.touched" style="color: red;">
+    Assuré obligatoire
+  </div>
+
+  <input type="number"
+         placeholder="Employeur ID"
+         name="employeurId"
+         [(ngModel)]="newDec.employeurId"
+         required>
+
+  <br><br>
+
+  <button *ngIf="!editing"
+          type="button"
+          class="btn-add"
+          (click)="add()"
+          [disabled]="f.invalid">
+    Ajouter
+  </button>
+
+  <button *ngIf="editing"
+          type="button"
+          class="btn-edit"
+          (click)="update()"
+          [disabled]="f.invalid">
+    Modifier
+  </button>
+
+  <button *ngIf="editing"
+          type="button"
+          class="btn-view"
+          (click)="reset()">
+    Annuler
+  </button>
+
+</form>

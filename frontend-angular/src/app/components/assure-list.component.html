@@ -1,0 +1,120 @@
+<h2>Liste des Assurés</h2>
+
+<table class="app-table">
+  <tr>
+    <th>ID</th><th>CIN</th><th>Nom</th><th>Prénom</th>
+    <th>Date Naissance</th><th>Adresse</th>
+    <th>Téléphone</th><th>Email</th><th>Actions</th>
+  </tr>
+
+  <tr *ngFor="let a of assures">
+    <td>{{a.id}}</td>
+    <td>{{a.cin}}</td>
+    <td>{{a.nom}}</td>
+    <td>{{a.prenom}}</td>
+    <td>{{a.dateNaissance}}</td>
+    <td>{{a.adresse}}</td>
+    <td>{{a.telephone}}</td>
+    <td>{{a.email}}</td>
+    <td>
+      <button class="btn-edit" (click)="editAssure(a)">Modifier</button>
+      <button class="btn-delete" (click)="deleteAssure(a.id)">Supprimer</button>
+    </td>
+  </tr>
+</table>
+
+<h3>{{ editing ? 'Modifier Assuré' : 'Ajouter Assuré' }}</h3>
+
+<form #f="ngForm">
+
+  <input placeholder="CIN"
+         name="cin"
+         [(ngModel)]="newAssure.cin"
+         required
+         minlength="8"
+         #cin="ngModel">
+
+  <div *ngIf="cin.invalid && cin.touched" style="color:red">
+    CIN obligatoire (8 chiffres)
+  </div>
+
+  <input placeholder="Nom"
+         name="nom"
+         [(ngModel)]="newAssure.nom"
+         required
+         #nom="ngModel">
+
+  <div *ngIf="nom.invalid && nom.touched" style="color:red">
+    Nom obligatoire
+  </div>
+
+  <input placeholder="Prénom"
+         name="prenom"
+         [(ngModel)]="newAssure.prenom"
+         required
+         #prenom="ngModel">
+
+  <div *ngIf="prenom.invalid && prenom.touched" style="color:red">
+    Prénom obligatoire
+  </div>
+
+  <input type="date"
+         name="dateNaissance"
+         [(ngModel)]="newAssure.dateNaissance"
+         required
+         #dn="ngModel">
+
+  <div *ngIf="dn.invalid && dn.touched" style="color:red">
+    Date obligatoire
+  </div>
+
+  <input placeholder="Adresse"
+         name="adresse"
+         [(ngModel)]="newAssure.adresse"
+         required>
+
+  <input placeholder="Téléphone"
+         name="telephone"
+         [(ngModel)]="newAssure.telephone"
+         required
+         pattern="[0-9]+"
+         #tel="ngModel">
+
+  <div *ngIf="tel.invalid && tel.touched" style="color:red">
+    Téléphone numérique obligatoire
+  </div>
+
+  <input placeholder="Email"
+         name="email"
+         [(ngModel)]="newAssure.email"
+         required
+         email
+         #email="ngModel">
+
+  <div *ngIf="email.invalid && email.touched" style="color:red">
+    Email invalide
+  </div>
+
+  <br><br>
+
+  <button *ngIf="!editing"
+          class="btn-add"
+          (click)="addAssure()"
+          [disabled]="f.invalid">
+    Ajouter
+  </button>
+
+  <button *ngIf="editing"
+          class="btn-edit"
+          (click)="updateAssure()"
+          [disabled]="f.invalid">
+    Modifier
+  </button>
+
+  <button *ngIf="editing"
+          class="btn-view"
+          (click)="resetForm()">
+    Annuler
+  </button>
+
+</form>
